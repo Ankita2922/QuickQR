@@ -1,0 +1,802 @@
+/*======================================
+        GOOGLE FONT
+======================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/*======================================
+        RESET
+======================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0B1120;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/*======================================
+        VARIABLES
+======================================*/
+
+:root{
+
+    --primary:#6C63FF;
+    --secondary:#00D4FF;
+    --bg:#0B1120;
+    --card:#111827;
+    --border:#23314d;
+    --text:#ffffff;
+    --paragraph:#94A3B8;
+
+}
+
+/*======================================
+        CONTAINER
+======================================*/
+
+.container{
+
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+
+}
+
+/*======================================
+        HEADER
+======================================*/
+
+.header{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:90px;
+
+    background:rgba(11,17,32,.85);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    z-index:999;
+
+}
+
+.navbar{
+
+    height:90px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+/*======================================
+        LOGO
+======================================*/
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    text-decoration:none;
+
+}
+
+.logo-icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#6C63FF,#00D4FF);
+
+    animation:floatLogo 3s infinite ease-in-out;
+
+}
+
+.bolt{
+
+    font-size:28px;
+
+}
+
+.logo-text h2{
+
+    color:#fff;
+
+    font-size:28px;
+
+}
+
+.logo-text p{
+
+    color:#94A3B8;
+
+    font-size:13px;
+
+}
+
+@keyframes floatLogo{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+}
+
+/*======================================
+        THEME BUTTON
+======================================*/
+
+#theme-toggle{
+
+    width:52px;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:#1b2740;
+
+    color:#fff;
+
+    font-size:22px;
+
+    transition:.3s;
+
+}
+
+#theme-toggle:hover{
+
+    transform:rotate(180deg);
+
+}
+
+/*======================================
+        PAGE
+======================================*/
+
+.create-page{
+
+    padding-top:140px;
+
+    padding-bottom:80px;
+
+}
+
+.page-title{
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+}
+
+.page-title h1{
+
+    font-size:52px;
+
+    margin-bottom:15px;
+
+}
+
+.page-title p{
+
+    color:#94A3B8;
+
+    font-size:18px;
+
+}
+/*======================================
+        MAIN LAYOUT
+======================================*/
+
+.create-layout{
+
+    display:grid;
+
+    grid-template-columns:1.3fr .9fr;
+
+    gap:40px;
+
+    align-items:start;
+
+}
+
+
+/*======================================
+        LEFT PANEL
+======================================*/
+
+.qr-types{
+
+    width:100%;
+
+}
+
+
+/*======================================
+        QR GRID
+======================================*/
+
+.qr-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+
+/*======================================
+        QR CARD
+======================================*/
+
+.qr-card{
+
+    background:#111827;
+
+    border:1px solid #23314d;
+
+    border-radius:20px;
+
+    padding:28px 22px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    text-align:center;
+
+}
+
+.qr-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#00D4FF;
+
+    box-shadow:0 15px 35px rgba(0,212,255,.15);
+
+}
+
+
+/*======================================
+        ACTIVE CARD
+======================================*/
+
+.qr-card.active{
+
+    background:linear-gradient(135deg,#6C63FF,#00D4FF);
+
+    border:none;
+
+}
+
+.qr-card.active p{
+
+    color:#fff;
+
+}
+
+
+/*======================================
+        CARD ICON
+======================================*/
+
+.qr-card i{
+
+    font-size:42px;
+
+    margin-bottom:18px;
+
+    color:#00D4FF;
+
+}
+
+.qr-card.active i{
+
+    color:#fff;
+
+}
+
+
+/*======================================
+        CARD TITLE
+======================================*/
+
+.qr-card h3{
+
+    font-size:20px;
+
+    margin-bottom:10px;
+
+    color:#fff;
+
+}
+
+
+/*======================================
+        CARD DESCRIPTION
+======================================*/
+
+.qr-card p{
+
+    color:#94A3B8;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+
+/*======================================
+        CARD ANIMATION
+======================================*/
+
+.qr-card:hover i{
+
+    transform:scale(1.15);
+
+    transition:.35s;
+
+}
+
+.qr-card:hover h3{
+
+    color:#00D4FF;
+
+}
+
+.qr-card.active:hover h3{
+
+    color:#fff;
+
+}
+/*======================================
+        RIGHT PANEL
+======================================*/
+
+.preview-panel{
+
+    background:#111827;
+
+    border:1px solid #23314d;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    position:sticky;
+
+    top:120px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.30);
+
+}
+
+/*======================================
+        PREVIEW HEADER
+======================================*/
+
+.preview-header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.preview-header h2{
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+.preview-header p{
+
+    color:#94A3B8;
+
+    line-height:1.7;
+
+}
+
+
+/*======================================
+        QR PREVIEW BOX
+======================================*/
+
+.preview-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:35px;
+
+    margin-bottom:30px;
+
+    background:#0F172A;
+
+    border-radius:20px;
+
+    border:1px dashed #334155;
+
+}
+
+.fake-qr{
+
+    width:220px;
+
+    height:220px;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:18px;
+
+}
+
+/* Fake QR Pattern */
+
+.qr-pattern{
+
+    width:100%;
+
+    height:100%;
+
+    background-image:
+        linear-gradient(90deg,#000 12%,transparent 12%),
+        linear-gradient(#000 12%,transparent 12%);
+
+    background-size:20px 20px;
+
+    border-radius:10px;
+
+}
+
+
+/*======================================
+        INPUT AREA
+======================================*/
+
+.input-area{
+
+    margin-bottom:30px;
+
+}
+
+.input-area label{
+
+    display:block;
+
+    margin-bottom:12px;
+
+    font-weight:600;
+
+}
+
+.input-area input{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    padding:0 18px;
+
+    font-size:16px;
+
+    background:#1E293B;
+
+    color:#fff;
+
+    border:1px solid #334155;
+
+}
+
+.input-area input::placeholder{
+
+    color:#94A3B8;
+
+}
+
+
+/*======================================
+        BUTTONS
+======================================*/
+
+.action-buttons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.generate-btn,
+.download-btn,
+.share-btn{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.generate-btn{
+
+    background:linear-gradient(135deg,#6C63FF,#00D4FF);
+
+    color:#fff;
+
+}
+
+.generate-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.download-btn{
+
+    background:#1E293B;
+
+    color:#fff;
+
+}
+
+.share-btn{
+
+    background:#1E293B;
+
+    color:#fff;
+
+}
+
+.download-btn:disabled,
+.share-btn:disabled{
+
+    opacity:.5;
+
+    cursor:not-allowed;
+
+}
+/*======================================
+        LIGHT MODE
+======================================*/
+
+body.light-mode{
+    background:#F8FAFC;
+    color:#111827;
+}
+
+body.light-mode .header{
+    background:rgba(255,255,255,.90);
+    border-bottom:1px solid #E5E7EB;
+}
+
+body.light-mode .logo-text h2,
+body.light-mode .page-title h1,
+body.light-mode .preview-header h2,
+body.light-mode .qr-card h3{
+    color:#111827;
+}
+
+body.light-mode .logo-text p,
+body.light-mode .page-title p,
+body.light-mode .preview-header p,
+body.light-mode .qr-card p{
+    color:#64748B;
+}
+
+body.light-mode .qr-card,
+body.light-mode .preview-panel{
+    background:#FFFFFF;
+    border:1px solid #E5E7EB;
+}
+
+body.light-mode .preview-box{
+    background:#F1F5F9;
+    border:1px dashed #CBD5E1;
+}
+
+body.light-mode .input-area input{
+    background:#FFFFFF;
+    color:#111827;
+    border:1px solid #CBD5E1;
+}
+
+body.light-mode .download-btn,
+body.light-mode .share-btn{
+    background:#E2E8F0;
+    color:#111827;
+}
+
+body.light-mode #theme-toggle{
+    background:#E2E8F0;
+    color:#111827;
+}
+
+
+/*======================================
+        SMOOTH TRANSITION
+======================================*/
+
+body,
+.header,
+.qr-card,
+.preview-panel,
+button,
+input,
+a{
+    transition:.35s ease;
+}
+
+
+/*======================================
+        CUSTOM SCROLLBAR
+======================================*/
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0B1120;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#6C63FF,#00D4FF);
+    border-radius:20px;
+}
+
+
+/*======================================
+        RESPONSIVE
+======================================*/
+
+@media (max-width:992px){
+
+    .create-layout{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .preview-panel{
+
+        position:relative;
+        top:0;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .page-title h1{
+
+        font-size:36px;
+
+    }
+
+    .qr-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .navbar{
+
+        height:80px;
+
+    }
+
+    .logo-text p{
+
+        display:none;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .qr-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .page-title h1{
+
+        font-size:30px;
+
+    }
+
+    .fake-qr{
+
+        width:180px;
+        height:180px;
+
+    }
+
+}
