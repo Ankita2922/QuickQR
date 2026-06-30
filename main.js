@@ -90,3 +90,61 @@ logo.addEventListener("mouseleave", () => {
     logo.style.transform = "scale(1)";
 
 });
+// ===============================
+// COUNT UP ANIMATION
+// ===============================
+
+function animateCounter(id, target, suffix = "") {
+
+    const element = document.getElementById(id);
+
+    let count = 0;
+
+    const speed = target / 80;
+
+    const timer = setInterval(() => {
+
+        count += speed;
+
+        if (count >= target) {
+
+            count = target;
+
+            clearInterval(timer);
+
+        }
+
+        element.textContent = Math.floor(count) + suffix;
+
+    }, 20);
+
+}
+
+// Run animation after page loads
+window.addEventListener("load", () => {
+
+    animateCounter("generated-count", 100, "M+");
+
+    animateCounter("country-count", 180, "+");
+
+    const uptime = document.getElementById("uptime-count");
+
+    let value = 0;
+
+    const timer = setInterval(() => {
+
+        value += 1.2;
+
+        if (value >= 99.9) {
+
+            value = 99.9;
+
+            clearInterval(timer);
+
+        }
+
+        uptime.textContent = value.toFixed(1) + "%";
+
+    }, 20);
+
+});

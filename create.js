@@ -58,7 +58,7 @@ const downloadBtn = document.getElementById("download-btn");
 
 const shareBtn = document.getElementById("share-btn");
 
-
+let qrValue = "";
 
 cards.forEach(card=>{
 
@@ -172,9 +172,17 @@ generateBtn.addEventListener("click", () => {
     const qrContainer = document.getElementById("qr-preview");
 
     qrContainer.innerHTML = "";
+ qrValue = input.value;
 
+const activeType = document.querySelector(".qr-card.active").dataset.type;
+
+if (activeType === "whatsapp") {
+    qrValue = "https://wa.me/91" + input.value;
+ } else if (activeType === "sms") {
+    qrValue = "sms:" + input.value;
+ }
     new QRCode(qrContainer, {
-        text: input.value,
+        text: qrValue,
         width: 220,
         height: 220,
         colorDark: "#000000",
@@ -212,30 +220,36 @@ downloadBtn.addEventListener("click", () => {
     document.body.removeChild(link);
 
 });
-
-
-
-
 // ===============================
 // SHARE BUTTON
 // ===============================
 
-shareBtn.addEventListener("click",()=>{
+shareBtn.addEventListener("click", async () => {
 
-    if(navigator.share){
+    if (input.value.trim() === "") {
+        alert("Please generate a QR Code first.");
+        return;
+    }
 
-        navigator.share({
+    try {
 
-            title:"QuickQR",
+        if (navigator.share) {
 
-            text:"Check my QR Code"
+            await navigator.share({
+                title: "QuickQR",
+                text: "Check out my QR Code",
+                url: qrValue
+            });
 
-        });
+        } else {
 
-    }else{
+            await navigator.clipboard.writeText(input.value);
+            alert("Link copied to clipboard!");
 
-        alert("Share not supported on this browser.");
+        }
 
+    } catch (error) {
+        console.log(error);
     }
 
 });
